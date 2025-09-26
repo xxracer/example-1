@@ -1,0 +1,42 @@
+.facility {
+  background-color: #E5DCC3;
+  padding: 60px 2rem;
+  text-align: center;
+}
+
+.facility h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.facility-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.facility-image-wrapper {
+  width: 320px;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(181, 145, 92, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.facility-image-wrapper:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(181, 145, 92, 0.2);
+}
+
+.facility-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

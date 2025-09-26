@@ -1,0 +1,51 @@
+.welcome {
+  background-color: #E5DCC3;
+  padding: 60px 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  /* background-image: url('/japanese-paper.png'); */ /* Uncomment when image is available */
+}
+
+.welcome-content {
+  max-width: 720px;
+}
+
+.welcome h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #4A4A4A;
+  margin-bottom: 1rem;
+}
+
+.welcome p {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #4A4A4A;
+}
+
+.welcome-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+@media (max-width: 992px) {
+  .welcome {
+    flex-direction: column;
+  }
+  .welcome-image {
+    max-width: 1200px;
+    width: 100%;
+    height: auto;
+  }
+  .welcome-image img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+  }
+}

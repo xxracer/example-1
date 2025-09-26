@@ -1,0 +1,28 @@
+.cta-section {
+  background-color: #E5DCC3;
+  padding: 60px 2rem;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #4A4A4A;
+  margin-bottom: 30px;
+}
+
+.cta-button-main {
+  background: #777777;
+  color: #F5F5F5;
+  border-radius: 24px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.cta-button-main:hover {
+  background: #555555;
+}
