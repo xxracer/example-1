@@ -1,24 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './FAQ.css';
-
-const faqData = [
-  {
-    question: 'What should I wear to my first class?',
-    answer: 'For your trial class, comfortable athletic wear like shorts and a t-shirt is perfectly fine. Once you become a member, you will need a Gi (kimono), which is available for purchase at our academy.'
-  },
-  {
-    question: 'Do I need to be in shape to start Jiu Jitsu?',
-    answer: 'Not at all! Jiu Jitsu is an incredible workout and a great way to get in shape. Our classes are designed to accommodate all fitness levels, and you will build your fitness as you train.'
-  },
-  {
-    question: 'Is Jiu Jitsu safe?',
-    answer: 'Yes. Safety is our top priority. We maintain a clean and professional training environment, and our instructors emphasize controlled, technical training to minimize the risk of injury. We have a structured curriculum that allows for progressive learning.'
-  },
-  {
-    question: 'How often should I train?',
-    answer: 'We recommend training 2-3 times per week for consistent progress. However, our flexible schedule allows you to train as often as fits your lifestyle.'
-  }
-];
 
 const FAQItem = ({ faq, index, toggleFAQ }) => {
   return (
@@ -38,7 +19,7 @@ const FAQItem = ({ faq, index, toggleFAQ }) => {
   )
 }
 
-const FAQ = () => {
+const FAQ = ({ faqs: faqData }) => {
   const [faqs, setFaqs] = useState(
     faqData.map(faq => ({
       ...faq,
@@ -56,6 +37,28 @@ const FAQ = () => {
       return faq;
     }));
   }
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.innerHTML = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqData.map(faq => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    });
+    document.head.appendChild(script);
+
+    return () => {
+      document.head.removeChild(script);
+    }
+  }, [faqData]);
 
   return (
     <section className="faq-section">

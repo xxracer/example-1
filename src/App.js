@@ -1,37 +1,45 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 
 import Navbar from './components/Navbar/Navbar';
-import Hero from './components/Hero/Hero';
-import Welcome from './components/Welcome/Welcome';
-import Programs from './components/Programs/Programs';
-import WhyChooseUs from './components/WhyChooseUs/WhyChooseUs';
-import Facility from './components/Facility/Facility';
-import CTA from './components/CTA/CTA';
-import Instagram from './components/Instagram/Instagram';
-import Contact from './components/Contact/Contact';
-import Testimonials from './components/Testimonials/Testimonials';
-import FAQ from './components/FAQ/FAQ';
 import Footer from './components/Footer/Footer';
+
+import Home from './pages/Home';
+import Kids from './pages/Kids';
+import Homeschool from './pages/Homeschool';
+import Adult from './pages/Adult';
+import Fundamentals from './pages/Fundamentals';
+import Competition from './pages/Competition';
+import PrivateLessons from './pages/PrivateLessons';
+import Instructors from './pages/Instructors';
+import Facility from './pages/Facility';
+import Contact from './pages/Contact';
+import Reviews from './pages/Reviews';
 
 function App() {
   return (
-    <div className="App">
-      <Navbar />
-      <main>
-        <Hero />
-        <Welcome />
-        <Programs />
-        <WhyChooseUs />
-        <Facility />
-        <CTA />
-        <Testimonials />
-        <Instagram />
-        <Contact />
-        <FAQ />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="App">
+        <Navbar />
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/kids-bjj" element={<Kids />} />
+            <Route path="/homeschool-bjj" element={<Homeschool />} />
+            <Route path="/adult-bjj" element={<Adult />} />
+            <Route path="/bjj-fundamentals" element={<Fundamentals />} />
+            <Route path="/competition-training" element={<Competition />} />
+            <Route path="/private-lessons" element={<PrivateLessons />} />
+            <Route path="/instructors" element={<Instructors />} />
+            <Route path="/facility" element={<Facility />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/reviews" element={<Reviews />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

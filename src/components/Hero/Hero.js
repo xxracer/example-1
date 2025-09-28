@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import './Hero.css';
 
 const Hero = () => {
@@ -26,8 +27,8 @@ const Hero = () => {
           <span>Respect</span>
           <span>Confidence</span>
         </div>
-        <h1>Reign Jiu Jitsu</h1>
-        <a href="#trial" className="cta-button">Book a Free Trial</a>
+        <h1>Reign BJJ Katy: World Champion Jiu Jitsu Instruction & Family Programs</h1>
+        <Link to="/contact" className="cta-button">BOOK YOUR TRIAL CLASS</Link>
       </div>
     </section>
   );
